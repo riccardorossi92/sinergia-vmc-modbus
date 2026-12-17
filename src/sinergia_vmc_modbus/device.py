@@ -407,8 +407,9 @@ class FanSpeeds(Component):
     PH03 = 0), impostata dal pannello con le frecce (5% per tacca). NON
     documentato da Sinergia: trovato confrontando due scansioni prima/dopo il
     cambio di velocità dal pannello; l'uscita mandata (639) segue questo
-    valore. Sola lettura: con il pannello a muro collegato è il pannello a
-    comandarla e sovrascrive subito le scritture Modbus (FC06 e FC16)."""
+    valore. In sola lettura perché finora non si è riusciti a scriverlo:
+    nelle prove (FC06 e FC16, anche senza altri client) il valore tornava al
+    precedente entro ~0,2 s e il ventilatore non cambiava velocità."""
 
     manual_return = gauge(1858, 0.01, signed=False, writable=True, unit="%")
     """Velocità ripresa in regolazione manuale (vedi manual_supply). A

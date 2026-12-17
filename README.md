@@ -86,7 +86,8 @@ asyncio.run(main())
 - `setpoints` — setpoint estate/inverno/umidità/free-cooling (R/W)
 - `fan_speeds` — velocità minime/massime ventilatori per ogni modalità e
   velocità in regolazione manuale (fasce orarie disattivate): ripresa R/W,
-  mandata R/O perché la comanda il pannello a muro (R/W per il resto)
+  mandata R/O perché finora non si è riusciti a scriverla via Modbus (il
+  valore torna al precedente entro ~0,2 s) (R/W per il resto)
 - `time_bands` — programmazione settimanale a fasce orarie (R/O), leggibile
   con `time_band(device.time_bands, "mon", 1)` → `(tipo, secondi dalla mezzanotte)`
 - `time_band_setpoints` — setpoint Comfort, offset Economy/Night e velocità
